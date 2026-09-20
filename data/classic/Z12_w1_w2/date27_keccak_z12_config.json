@@ -1,0 +1,83 @@
+{
+  "arguments": {
+    "and_penalty_weight": 6,
+    "build_jobs": 1,
+    "chain_strengths": "0.5,1,2",
+    "checkpoint_every": 1,
+    "chi_penalty_weight": 1,
+    "embedded_sa": true,
+    "embedding_seeds": 10,
+    "embedding_timeout": 60,
+    "formulations": [
+      "DB",
+      "DP",
+      "PB",
+      "PP"
+    ],
+    "frontier_conditions": "1:12,2:14",
+    "jobs": 2,
+    "lane_widths": "1,2",
+    "logical_csv": "data/classic/Z16_P16/date27_keccak_logical.csv",
+    "logical_sa": true,
+    "max_hardware_conditions": 0,
+    "normalize_coefficients": true,
+    "out_dir": "outputs/DATE27_keccak_Z12_w1_w2",
+    "overwrite": false,
+    "pegasus_size": 16,
+    "reads": 500,
+    "reference_target_seed": 0,
+    "resume": false,
+    "round_schedule": "last",
+    "rounds": "full",
+    "seed": 20260719,
+    "self_test": false,
+    "stage": "embedding",
+    "stop_after_builds": 0,
+    "sweeps": 5000,
+    "target_seeds": "0:4",
+    "topologies": [
+      "zephyr"
+    ],
+    "xor_penalty_weight": 1,
+    "zephyr_size": 12
+  },
+  "chain_strength_values": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "experiment_id": "DATE27_keccak_ideal_Z12_followup_v1",
+  "frontier_pairs": [
+    [
+      1,
+      12
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "parameter_rule": {
+    "capacity_bits": "8*z",
+    "hash_bits": "4*z",
+    "message_bits": "4*z",
+    "rate_bits": "17*z",
+    "state_width": "25*z"
+  },
+  "run_config_hash": "db585f4602115f10",
+  "source": {
+    "config_found": true,
+    "logical_csv": "data/classic/Z16_P16/date27_keccak_logical.csv",
+    "logical_csv_sha256": "1290de9f7dc3130314869dd6fd811dc5f7341228a593c58439ee9a028ac3a8c8",
+    "run_config_hash": "641b42c997c5745b"
+  },
+  "topology": {
+    "edges": 45864,
+    "family": "zephyr",
+    "kind": "ideal",
+    "label": "zephyr_m12",
+    "nodes": 4800,
+    "qpu_submission": false,
+    "size": 12
+  }
+}

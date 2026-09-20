@@ -1,0 +1,58 @@
+{
+  "arguments": {
+    "and_penalty_weight": 6,
+    "build_jobs": 1,
+    "chain_strengths": "0.5,1,2",
+    "checkpoint_every": 1,
+    "chi_penalty_weight": 1,
+    "embedded_sa": true,
+    "embedding_seeds": 20,
+    "embedding_timeout": 60,
+    "formulations": [
+      "DB",
+      "DP",
+      "PB",
+      "PP"
+    ],
+    "jobs": 2,
+    "lane_widths": "1,2,4,8,16,32,64",
+    "logical_sa": true,
+    "max_hardware_conditions": 0,
+    "normalize_coefficients": true,
+    "out_dir": "outputs\\DATE27_keccak_main",
+    "overwrite": false,
+    "pegasus_size": 16,
+    "reads": 500,
+    "reference_target_seed": 0,
+    "resume": true,
+    "round_schedule": "last",
+    "rounds": "full",
+    "seed": 20260719,
+    "self_test": false,
+    "stage": "hardware",
+    "stop_after_builds": 0,
+    "sweeps": 5000,
+    "target_seeds": "0:9",
+    "topologies": [
+      "pegasus",
+      "zephyr"
+    ],
+    "xor_penalty_weight": 1,
+    "zephyr_size": 16
+  },
+  "chain_strength_values": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "experiment_id": "DATE27_keccak_layer_formulation_v1",
+  "parameter_rule": {
+    "capacity_bits": "8*z",
+    "hash_bits": "4*z",
+    "message_bits": "4*z",
+    "rate_bits": "17*z",
+    "state_width": "25*z"
+  },
+  "run_config_hash": "641b42c997c5745b",
+  "state_bit_order": "keccak_lane_v1"
+}
