@@ -1,0 +1,54 @@
+{
+  "arguments": {
+    "and_penalty_weight": 6,
+    "build_jobs": 1,
+    "chain_strengths": "0.5,1,2",
+    "checkpoint_every": 1,
+    "chi_penalty_weight": 1,
+    "embedded_sa": false,
+    "embedding_seeds": 10,
+    "embedding_timeout": 60,
+    "formulations": [
+      "RM"
+    ],
+    "jobs": 2,
+    "lane_widths": "2",
+    "logical_sa": false,
+    "max_hardware_conditions": 0,
+    "normalize_coefficients": true,
+    "out_dir": "data/classic/outputs/placement/middle_only/Z16_w2_R5",
+    "overwrite": false,
+    "pegasus_size": 16,
+    "reads": 500,
+    "reference_target_seed": 0,
+    "resume": false,
+    "round_schedule": "last",
+    "rounds": "5",
+    "seed": 20260719,
+    "self_test": false,
+    "stage": "all",
+    "stop_after_builds": 0,
+    "sweeps": 5000,
+    "target_seeds": "0:4",
+    "topologies": [
+      "zephyr"
+    ],
+    "xor_penalty_weight": 1,
+    "zephyr_size": 16
+  },
+  "chain_strength_values": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "experiment_id": "keccak_middle_lower_center_v1",
+  "parameter_rule": {
+    "capacity_bits": "8*z",
+    "hash_bits": "4*z",
+    "message_bits": "4*z",
+    "rate_bits": "17*z",
+    "state_width": "25*z"
+  },
+  "run_config_hash": "1801747822d55447",
+  "state_bit_order": "keccak_lane_v1"
+}

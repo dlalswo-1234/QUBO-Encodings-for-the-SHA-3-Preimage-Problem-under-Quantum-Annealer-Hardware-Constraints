@@ -1,0 +1,17 @@
+{
+  "attempt": 7,
+  "chain_length_max": 9,
+  "chain_length_mean": 2.658536585365854,
+  "embedding_path": "embeddings/w1_R2_m13_t0_hybrid_a07.json.gz",
+  "embedding_seconds": 4.813912957906723,
+  "error": "",
+  "graph_hash": "42ff23dc711bcb0dae45996dd96b9da9bba2f80e2556cf5cd96a0610c7064093",
+  "instance": "w1_R2_m13_t0_hybrid",
+  "job_id": "w1_R2_m13_t0_hybrid_a07",
+  "physical_qubits": 545,
+  "run_id": "c884f3b48234d48d0de35afc741c92c949e0dfaa1b7af51cfda26b2f131ca302",
+  "search_seed": 1982402178,
+  "status": "success",
+  "timeout": 60,
+  "worker_pid": 19191
+}

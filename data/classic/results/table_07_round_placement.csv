@@ -1,0 +1,7 @@
+lane_width,rounds,placement,compact_theta_round,logical_variables,logical_couplers,embedded_instances,total_instances,successful_attempts,total_attempts
+1,12,first,1,1426,6087,5,5,10,50
+1,12,middle,6,1428,6336,3,5,3,50
+1,12,last,12,1428,6336,2,5,3,50
+2,5,first,1,1096,4544,5,5,5,50
+2,5,middle,3,1100,5042,0,5,0,50
+2,5,last,5,1100,5042,0,5,0,50

@@ -2,7 +2,7 @@
 """Reusable minor-embedding utilities and diagnostics for Keccak QUBOs.
 
 The standalone command-line experiment in this module originated with the
-3 x 3 x 2 toy Keccak model. The DATE'27 experiment also imports its generic
+3 x 3 x 2 toy Keccak model. The main experiment also imports its generic
 logical-graph, target-topology, minor-embedding, and embedding-metric helpers
 for the 5 x 5 x w models.
 """
@@ -761,7 +761,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--auto-scale", dest="auto_scale", action="store_true", default=True)
     parser.add_argument("--no-auto-scale", dest="auto_scale", action="store_false")
 
-    parser.add_argument("--out-dir", default=str(SCRIPT_DIR))
+    parser.add_argument("--out-dir", default=str(SCRIPT_DIR.parents[1] / "data" / "qpu" / "raw" / "new_runs" / "embedding_utils"))
     parser.add_argument("--out-prefix", default=None)
     parser.set_defaults(prune_final_nonhash=True)
     args = parser.parse_args()

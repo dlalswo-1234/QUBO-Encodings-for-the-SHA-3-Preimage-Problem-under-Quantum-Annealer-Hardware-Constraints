@@ -1,0 +1,85 @@
+{
+  "and_penalty_weight": 6.0,
+  "annealing_time_range": [
+    0.5,
+    2000.0
+  ],
+  "annealing_times_us": [
+    100.0
+  ],
+  "answer_mode": "raw",
+  "auto_scale": true,
+  "chain_strength_multipliers": [
+    1.0
+  ],
+  "chi_penalty_weight": 1.0,
+  "chip_id": "Advantage2_system1",
+  "conditions": [
+    {
+      "key": "W1R1",
+      "lane_width": 1,
+      "rounds": 1
+    },
+    {
+      "key": "W1R2",
+      "lane_width": 1,
+      "rounds": 2
+    },
+    {
+      "key": "W1R4",
+      "lane_width": 1,
+      "rounds": 4
+    },
+    {
+      "key": "W2R1",
+      "lane_width": 2,
+      "rounds": 1
+    },
+    {
+      "key": "W2R2",
+      "lane_width": 2,
+      "rounds": 2
+    },
+    {
+      "key": "W2R3",
+      "lane_width": 2,
+      "rounds": 3
+    }
+  ],
+  "created_unix_time": 1788866433.6139982,
+  "default_annealing_time": 20.0,
+  "embedding_seeds": 20,
+  "embedding_timeout": 60,
+  "experiment_id": "keccak_qpu_fixed_dp_pp_v1",
+  "formulations": {
+    "DP": "theta_conv_chi_comp",
+    "PP": "theta_comp_chi_comp"
+  },
+  "global_seed": 20260719,
+  "main_gauges": 4,
+  "main_target_seeds": [],
+  "normalize_coefficients": true,
+  "num_reads_range": [
+    1,
+    10000
+  ],
+  "pilot_gauges": 4,
+  "pilot_target_seed": 0,
+  "primary_unembedding": "majority_vote",
+  "reads_per_gauge": 250,
+  "round_schedule": "last",
+  "run_config_hash": "7b2528fa5870ff48",
+  "sensitivity_unembedding": "minimize_energy",
+  "solver_id": "Advantage2_system1;graph_id=010c30e58c",
+  "topology": {
+    "shape": [
+      12,
+      4
+    ],
+    "type": "zephyr"
+  },
+  "working_edges": 41514,
+  "working_graph_hash": "ce6cb319386bb7959619f9ca0f0440cf0bc44b8b197b193b78c531be41cb9f6a",
+  "working_nodes": 4577,
+  "xor_penalty_weight": 1.0
+}

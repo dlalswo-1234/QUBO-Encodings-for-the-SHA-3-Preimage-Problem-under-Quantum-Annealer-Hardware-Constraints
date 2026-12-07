@@ -1,0 +1,17 @@
+{
+  "attempt": 8,
+  "chain_length_max": 13,
+  "chain_length_mean": 3.2039800995024876,
+  "embedding_path": "embeddings/w2_R2_m30_t4_first_only_a08.json.gz",
+  "embedding_seconds": 22.61583316605538,
+  "error": "",
+  "graph_hash": "52ecc21110a3b27d9a49c2639615d8e32f70ef3b53b9bb0761bda9fa93513073",
+  "instance": "w2_R2_m30_t4_first_only",
+  "job_id": "w2_R2_m30_t4_first_only_a08",
+  "physical_qubits": 1288,
+  "run_id": "c884f3b48234d48d0de35afc741c92c949e0dfaa1b7af51cfda26b2f131ca302",
+  "search_seed": 1332564755,
+  "status": "success",
+  "timeout": 60,
+  "worker_pid": 19189
+}

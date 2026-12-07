@@ -1,0 +1,55 @@
+{
+  "arguments": {
+    "and_penalty_weight": 6,
+    "build_jobs": 1,
+    "chain_strengths": "0.5,1,2",
+    "checkpoint_every": 1,
+    "chi_penalty_weight": 1,
+    "embedded_sa": false,
+    "embedding_seed_start": 10,
+    "embedding_seeds": 10,
+    "embedding_timeout": 60,
+    "formulations": [
+      "RA"
+    ],
+    "jobs": 2,
+    "lane_widths": "2",
+    "logical_sa": false,
+    "max_hardware_conditions": 0,
+    "normalize_coefficients": true,
+    "out_dir": "/Users/eueo/Downloads/QUBO-Encodings-for-the-SHA-3-Preimage-Problem-under-Quantum-Annealer-Hardware-Constraints-main/code/classic/outputs/RA_frontier_seeds_10_19_Mac/Z16_w2_R5",
+    "overwrite": false,
+    "pegasus_size": 16,
+    "reads": 500,
+    "reference_target_seed": 0,
+    "resume": false,
+    "round_schedule": "last",
+    "rounds": "5",
+    "seed": 20260719,
+    "self_test": false,
+    "stage": "all",
+    "stop_after_builds": 0,
+    "sweeps": 5000,
+    "target_seeds": "0:4",
+    "topologies": [
+      "zephyr"
+    ],
+    "xor_penalty_weight": 1,
+    "zephyr_size": 16
+  },
+  "chain_strength_values": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "experiment_id": "keccak_layer_formulation_v2_round_aware",
+  "parameter_rule": {
+    "capacity_bits": "8*z",
+    "hash_bits": "4*z",
+    "message_bits": "4*z",
+    "rate_bits": "17*z",
+    "state_width": "25*z"
+  },
+  "run_config_hash": "e1eda32212f1ae36",
+  "state_bit_order": "keccak_lane_v1"
+}

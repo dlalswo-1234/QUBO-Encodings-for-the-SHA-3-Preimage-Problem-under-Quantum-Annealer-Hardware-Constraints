@@ -1,0 +1,74 @@
+{
+  "run_id": "3297d8e453d7594390718ee23848757da6576943aedf09c7eb14e24860a9579d",
+  "specification": {
+    "attempts": 10,
+    "coefficients_normalized": false,
+    "conditions": [
+      {
+        "blocks": 1,
+        "condition": "w4_R2_m16",
+        "hash_bits": 16,
+        "length_group": "short",
+        "message_bits": 16,
+        "rounds_per_block": 2,
+        "w": 4
+      },
+      {
+        "blocks": 1,
+        "condition": "w4_R2_m64",
+        "hash_bits": 16,
+        "length_group": "long_single",
+        "message_bits": 64,
+        "rounds_per_block": 2,
+        "w": 4
+      },
+      {
+        "blocks": 2,
+        "condition": "w4_R2_m84",
+        "hash_bits": 16,
+        "length_group": "two_blocks",
+        "message_bits": 84,
+        "rounds_per_block": 2,
+        "w": 4
+      },
+      {
+        "blocks": 3,
+        "condition": "w4_R2_m152",
+        "hash_bits": 16,
+        "length_group": "three_blocks",
+        "message_bits": 152,
+        "rounds_per_block": 2,
+        "w": 4
+      }
+    ],
+    "formulations": [
+      "hybrid",
+      "first_only"
+    ],
+    "minorminer_options": "existing find_best_embedding(repeats=1); other parameters use library defaults",
+    "normalization_note": "Embedding uses nonzero graph support; coefficients are saved unscaled.",
+    "package_versions": {
+      "dwave-networkx": "0.8.18",
+      "minorminer": "0.2.21",
+      "networkx": "3.6.1",
+      "numpy": "2.3.5"
+    },
+    "padding": "SHA3_suffix_01_pad10star1",
+    "protocol_version": 1,
+    "round_schedule": "last_per_block",
+    "seed": 20261204,
+    "selection": "min_physical_qubits_then_max_chain_then_mean_chain_then_attempt",
+    "source_sha256": {
+      "embedding_utils.py": "61482eb2d0538e8731c975f1b9d5e31b7d67999a374f0b7b37c28e2e7685ab46",
+      "hardware_aware_keccak_benchmark.py": "fd8a4ef472e8d7c9f3b26dd2feea8efcbe6b15db9623df38b7a9dec02e8f3f65",
+      "qubo_base.py": "333f6964db74df2fb277f1718599f064c00b0dcce0dd32074f3d66d7e9778b0e",
+      "run_multiblock_message_embedding.py": "4a2a8bea0deeaef29728af1f3f4aeeb5bcdcc61b5cc7c5e7dd966032289a2198",
+      "run_state_width_iota_embedding.py": "066b7553cd51441d4b2fdd29f4b83dad6f2016001fe2829bd315edcf46b66394",
+      "theta_pattern_compare.py": "ff085d0c9fa01fc0fb892918d3345c49e4ffa1ac9437ce102ac576c3aed28856"
+    },
+    "targets": 5,
+    "timeout_seconds": 60,
+    "topology": "Z16",
+    "topology_hash": "7c058005cb1e722e86a201747c252e46264865dae8c6f53b262249dc6d888f85"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "executable": "/opt/miniconda3/envs/test_env/bin/python",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "prepare_only": false,
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "run_id": "c884f3b48234d48d0de35afc741c92c949e0dfaa1b7af51cfda26b2f131ca302",
+  "started_unix": 1796387933.713024,
+  "workers": 4
+}

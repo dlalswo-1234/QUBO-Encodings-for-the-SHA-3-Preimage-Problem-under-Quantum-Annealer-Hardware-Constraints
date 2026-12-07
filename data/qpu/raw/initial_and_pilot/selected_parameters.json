@@ -1,0 +1,310 @@
+{
+  "annealing_time_selection": [
+    {
+      "annealing_time_us": 5.0,
+      "median_mean_normalized_constraint_violation": 0.3249153465346535
+    },
+    {
+      "annealing_time_us": 20.0,
+      "median_mean_normalized_constraint_violation": 0.3101120661516701
+    },
+    {
+      "annealing_time_us": 100.0,
+      "median_mean_normalized_constraint_violation": 0.28650000000000003
+    }
+  ],
+  "annealing_time_us": 100.0,
+  "chain_strength_multipliers": {
+    "Q1|DB": 2.0,
+    "Q1|DP": 2.0,
+    "Q1|PB": 1.0,
+    "Q1|PP": 2.0,
+    "Q2|DB": 1.0,
+    "Q2|DP": 1.0,
+    "Q2|PB": 1.0,
+    "Q2|PP": 0.5,
+    "Q3|DB": 2.0,
+    "Q3|DP": 1.0,
+    "Q3|PB": 2.0,
+    "Q3|PP": 2.0,
+    "Q4|DB": 1.0,
+    "Q4|DP": 1.0,
+    "Q4|PB": 1.0,
+    "Q4|PP": 1.0
+  },
+  "chain_strength_selection": {
+    "Q1|DB": [
+      {
+        "median_chain_break_fraction": 0.0766,
+        "median_mean_normalized_constraint_violation": 0.2404186046511628,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.0203,
+        "median_mean_normalized_constraint_violation": 0.15967441860465115,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0,
+        "median_mean_normalized_constraint_violation": 0.14200000000000002,
+        "multiplier": 2.0
+      }
+    ],
+    "Q1|DP": [
+      {
+        "median_chain_break_fraction": 0.08403846153846155,
+        "median_mean_normalized_constraint_violation": 0.14753846153846156,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.03711538461538462,
+        "median_mean_normalized_constraint_violation": 0.03041025641025641,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0,
+        "median_mean_normalized_constraint_violation": 0.030205128205128204,
+        "multiplier": 2.0
+      }
+    ],
+    "Q1|PB": [
+      {
+        "median_chain_break_fraction": 0.04030188679245283,
+        "median_mean_normalized_constraint_violation": 0.1451578947368421,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.006264150943396226,
+        "median_mean_normalized_constraint_violation": 0.1113157894736842,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0,
+        "median_mean_normalized_constraint_violation": 0.11294736842105263,
+        "multiplier": 2.0
+      }
+    ],
+    "Q1|PP": [
+      {
+        "median_chain_break_fraction": 0.07426666666666668,
+        "median_mean_normalized_constraint_violation": 0.1678235294117647,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.03946666666666667,
+        "median_mean_normalized_constraint_violation": 0.06635294117647059,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0,
+        "median_mean_normalized_constraint_violation": 0.010647058823529412,
+        "multiplier": 2.0
+      }
+    ],
+    "Q2|DB": [
+      {
+        "median_chain_break_fraction": 0.14527966101694914,
+        "median_mean_normalized_constraint_violation": 0.2801860465116279,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.010940677966101695,
+        "median_mean_normalized_constraint_violation": 0.2388372093023256,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 8.47457627118644e-06,
+        "median_mean_normalized_constraint_violation": 0.26972093023255816,
+        "multiplier": 2.0
+      }
+    ],
+    "Q2|DP": [
+      {
+        "median_chain_break_fraction": 0.17120224719101124,
+        "median_mean_normalized_constraint_violation": 0.3298,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.028876404494382023,
+        "median_mean_normalized_constraint_violation": 0.25505999999999995,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0003820224719101123,
+        "median_mean_normalized_constraint_violation": 0.28254,
+        "multiplier": 2.0
+      }
+    ],
+    "Q2|PB": [
+      {
+        "median_chain_break_fraction": 0.18769642857142857,
+        "median_mean_normalized_constraint_violation": 0.30862184873949583,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.044491071428571435,
+        "median_mean_normalized_constraint_violation": 0.2988403361344538,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.00475,
+        "median_mean_normalized_constraint_violation": 0.3243697478991596,
+        "multiplier": 2.0
+      }
+    ],
+    "Q2|PP": [
+      {
+        "median_chain_break_fraction": 0.2200120481927711,
+        "median_mean_normalized_constraint_violation": 0.39166666666666666,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.1360602409638554,
+        "median_mean_normalized_constraint_violation": 0.39595555555555556,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.00208433734939759,
+        "median_mean_normalized_constraint_violation": 0.39326666666666665,
+        "multiplier": 2.0
+      }
+    ],
+    "Q3|DB": [
+      {
+        "median_chain_break_fraction": 0.05483606557377049,
+        "median_mean_normalized_constraint_violation": 0.1719090909090909,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.014803278688524591,
+        "median_mean_normalized_constraint_violation": 0.1451136363636364,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.005278688524590165,
+        "median_mean_normalized_constraint_violation": 0.13247727272727272,
+        "multiplier": 2.0
+      }
+    ],
+    "Q3|DP": [
+      {
+        "median_chain_break_fraction": 0.11281132075471698,
+        "median_mean_normalized_constraint_violation": 0.25145,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.003962264150943396,
+        "median_mean_normalized_constraint_violation": 0.037275,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0,
+        "median_mean_normalized_constraint_violation": 0.043175000000000005,
+        "multiplier": 2.0
+      }
+    ],
+    "Q3|PB": [
+      {
+        "median_chain_break_fraction": 0.07148148148148148,
+        "median_mean_normalized_constraint_violation": 0.21587179487179486,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.027944444444444442,
+        "median_mean_normalized_constraint_violation": 0.1712051282051282,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.003925925925925926,
+        "median_mean_normalized_constraint_violation": 0.14087179487179488,
+        "multiplier": 2.0
+      }
+    ],
+    "Q3|PP": [
+      {
+        "median_chain_break_fraction": 0.08128260869565217,
+        "median_mean_normalized_constraint_violation": 0.14614285714285713,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.0205,
+        "median_mean_normalized_constraint_violation": 0.05168571428571428,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0,
+        "median_mean_normalized_constraint_violation": 0.040542857142857144,
+        "multiplier": 2.0
+      }
+    ],
+    "Q4|DB": [
+      {
+        "median_chain_break_fraction": 0.14871729957805907,
+        "median_mean_normalized_constraint_violation": 0.2992076923076923,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.016983122362869196,
+        "median_mean_normalized_constraint_violation": 0.2607923076923077,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 2.953586497890295e-05,
+        "median_mean_normalized_constraint_violation": 0.29004615384615384,
+        "multiplier": 2.0
+      }
+    ],
+    "Q4|DP": [
+      {
+        "median_chain_break_fraction": 0.16966480446927373,
+        "median_mean_normalized_constraint_violation": 0.31236633663366337,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.031078212290502796,
+        "median_mean_normalized_constraint_violation": 0.2548811881188119,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.0006592178770949721,
+        "median_mean_normalized_constraint_violation": 0.28581188118811884,
+        "multiplier": 2.0
+      }
+    ],
+    "Q4|PB": [
+      {
+        "median_chain_break_fraction": 0.1901377777777778,
+        "median_mean_normalized_constraint_violation": 0.3443833333333334,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.04446222222222222,
+        "median_mean_normalized_constraint_violation": 0.32356666666666667,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.00035999999999999997,
+        "median_mean_normalized_constraint_violation": 0.332725,
+        "multiplier": 2.0
+      }
+    ],
+    "Q4|PP": [
+      {
+        "median_chain_break_fraction": 0.20836526946107783,
+        "median_mean_normalized_constraint_violation": 0.35916483516483516,
+        "multiplier": 0.5
+      },
+      {
+        "median_chain_break_fraction": 0.06394011976047904,
+        "median_mean_normalized_constraint_violation": 0.34907692307692306,
+        "multiplier": 1.0
+      },
+      {
+        "median_chain_break_fraction": 0.004275449101796407,
+        "median_mean_normalized_constraint_violation": 0.37431868131868135,
+        "multiplier": 2.0
+      }
+    ]
+  },
+  "run_config_hash": "cc7bc83aa78104c3"
+}

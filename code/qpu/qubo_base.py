@@ -980,7 +980,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--out-dir",
-        default=str(SCRIPT_DIR),
+        default=str(SCRIPT_DIR.parents[1] / "data" / "qpu" / "raw" / "new_runs" / "qubo_base"),
         help="directory for CSV/JSON/plot outputs",
     )
     parser.add_argument(

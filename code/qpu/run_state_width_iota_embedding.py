@@ -59,7 +59,7 @@ def resolve_legacy_dir() -> Path:
 
 
 LEGACY_DIR = resolve_legacy_dir()
-DEFAULT_OUT_DIR = Path(__file__).resolve().parent / "outputs" / "R3_state_width_iota"
+DEFAULT_OUT_DIR = Path(__file__).resolve().parents[2] / "data" / "qpu" / "raw" / "new_runs" / "R3_state_width_iota"
 EXPECTED_INTERPRETER = os.environ.get("KECCAK_EXPECTED_PYTHON", "")
 EXPERIMENT_ID = "R3_state_width_iota"
 STATE_BIT_ORDER = "keccak_lane_v1"

@@ -1,0 +1,7 @@
+topology,lane_width,rounds,delta_logical_couplers_percent,delta_physical_qubits_percent
+Advantage2_system1,1,1,-14.0,-16.39344262295082
+Advantage2_system1,1,2,34.21052631578947,6.20347394540943
+Advantage2_system1,1,4,39.80414746543779,10.72
+Advantage2_system1,2,1,-13.461538461538462,-10.606060606060606
+Advantage2_system1,2,2,34.0,20.523560209424083
+Advantage2_system1,2,3,38.14303638644918,15.542112610516519

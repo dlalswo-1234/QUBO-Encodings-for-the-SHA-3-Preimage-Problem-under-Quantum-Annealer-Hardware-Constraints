@@ -1,0 +1,211 @@
+\begin{figure*}[t]
+\centering
+% ---- (a) analytical difference ----
+\begin{minipage}[t]{0.37\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+    \def\pw{4.25}
+    \def\ph{3.00}
+    \draw[gray!65] (0,0) rectangle (\pw,\ph);
+    \foreach \yy/\lab in {0.263/0,1.358/500,2.453/1000} {
+        \draw[gray!20] (0,\yy) -- (\pw,\yy);
+        \draw[blue!65!black] (-0.06,\yy) -- (0,\yy);
+        \node[anchor=east,blue!65!black] at (-0.10,\yy) {\lab};
+    }
+    \foreach \yy/\lab in {0.429/-30,1.286/-20,2.143/-10,3.000/0} {
+        \draw[red!75!black] (\pw,\yy) -- ++(0.06,0);
+        \node[anchor=west,red!75!black] at (\pw+0.10,\yy) {\lab};
+    }
+    \foreach \xx/\lab in {0/1,0.85/2,1.70/3,2.55/4,3.40/5,4.25/6} {
+        \draw[gray!65] (\xx,0) -- ++(0,-0.06);
+        \node[anchor=north] at (\xx,-0.10) {\lab};
+    }
+    \draw[blue!65!black,line width=1pt]
+        plot coordinates {(0,0.232) (0.85,0.747) (1.70,1.261)
+                          (2.55,1.776) (3.40,2.291) (4.25,2.805)};
+    \foreach \p in {(0,0.232),(0.85,0.747),(1.70,1.261),
+                     (2.55,1.776),(3.40,2.291),(4.25,2.805)}
+        \fill[blue!65!black] \p circle (1.5pt);
+    \draw[red!75!black,dashed,line width=1pt]
+        plot coordinates {(0,2.400) (0.85,1.971) (1.70,1.543)
+                          (2.55,1.114) (3.40,0.686) (4.25,0.257)};
+    \foreach \p in {(0,2.400),(0.85,1.971),(1.70,1.543),
+                     (2.55,1.114),(3.40,0.686),(4.25,0.257)}
+        \draw[red!75!black,fill=white] \p circle (1.6pt);
+    \node[font=\footnotesize\bfseries] at (2.125,3.52)
+        {(a) Analytical difference};
+    \node[font=\footnotesize] at (2.125,-0.62) {Rounds $R$};
+    \node[rotate=90,blue!65!black,font=\footnotesize]
+        at (-0.72,1.50) {$\Delta_E/w$};
+    \node[rotate=90,red!75!black,font=\footnotesize]
+        at (5.00,1.50) {$\Delta_V/w$};
+    \draw[blue!65!black,line width=1pt] (0.25,2.78) -- (0.62,2.78);
+    \fill[blue!65!black] (0.435,2.78) circle (1.5pt);
+    \node[anchor=west] at (0.68,2.78) {couplers};
+    \draw[red!75!black,dashed,line width=1pt] (0.25,2.52) -- (0.62,2.52);
+    \draw[red!75!black,fill=white] (0.435,2.52) circle (1.6pt);
+    \node[anchor=west] at (0.68,2.52) {variables};
+\end{tikzpicture}%
+}
+\end{minipage}
+\hfill
+% ---- (b) one round ----
+\begin{minipage}[t]{0.305\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+    \def\pw{4.00}
+    \def\ph{3.00}
+    \draw[gray!65] (0,0) rectangle (\pw,\ph);
+    \foreach \val in {-15,-14,-13,-12} {
+        \pgfmathsetmacro{\xx}{(\val+15)/3*\pw}
+        \draw[gray!20] (\xx,0) -- (\xx,\ph);
+        \draw[gray!65] (\xx,0) -- ++(0,-0.06);
+        \node[anchor=north] at (\xx,-0.10) {\val};
+    }
+    \foreach \val in {-20,-15,-10} {
+        \pgfmathsetmacro{\yy}{(\val+23)/15*\ph}
+        \draw[gray!20] (0,\yy) -- (\pw,\yy);
+        \draw[gray!65] (0,\yy) -- ++(-0.06,0);
+        \node[anchor=east] at (-0.10,\yy) {\val};
+    }
+    % P16: circles.
+    \foreach \x/\y in {
+      -14.000/-14.062,-13.462/-14.706,-13.725/-15.773,
+      -13.930/-16.667,-13.930/-18.367} {
+        \pgfmathsetmacro{\xx}{(\x+15)/3*\pw}
+        \pgfmathsetmacro{\yy}{(\y+23)/15*\ph}
+        \fill[blue!70!black] (\xx,\yy) circle (1.45pt);
+    }
+    % Z12: squares.
+    \foreach \x/\y in {
+      -14.000/-11.864,-13.462/-13.281,-13.725/-15.825,
+      -13.930/-15.571,-13.930/-19.298,-13.965/-17.284} {
+        \pgfmathsetmacro{\xx}{(\x+15)/3*\pw}
+        \pgfmathsetmacro{\yy}{(\y+23)/15*\ph}
+        \fill[teal!70!black] (\xx,\yy) ++(-1.35pt,-1.35pt)
+            rectangle ++(2.70pt,2.70pt);
+    }
+    % Z16: triangles.
+    \foreach \x/\y in {
+      -14.000/-14.754,-13.462/-13.740,-13.725/-14.765,
+      -13.930/-13.224,-13.930/-16.343,-13.965/-21.038} {
+        \pgfmathsetmacro{\xx}{(\x+15)/3*\pw}
+        \pgfmathsetmacro{\yy}{(\y+23)/15*\ph}
+        \node[violet!75!black,font=\tiny,inner sep=0pt]
+            at (\xx,\yy) {$\blacktriangle$};
+    }
+    % Advantage2 working graph: stars.
+    \foreach \x/\y in {-14.000/-16.4,-13.462/-10.6} {
+        \pgfmathsetmacro{\xx}{(\x+15)/3*\pw}
+        \pgfmathsetmacro{\yy}{(\y+23)/15*\ph}
+        \node[black,font=\footnotesize,inner sep=0pt]
+            at (\xx,\yy) {$\star$};
+    }
+    \node[font=\footnotesize\bfseries] at (2.00,3.52)
+        {(b) One round: $R=1$};
+    \node[font=\footnotesize] at (2.00,-0.62)
+        {$\delta_{|E_L|}$ (\%)};
+    \node[rotate=90,font=\footnotesize] at (-0.70,1.50)
+        {$\delta_{N_{\mathrm{phys}}}$ (\%)};
+\end{tikzpicture}%
+}
+\end{minipage}
+\hfill
+% ---- (c) multiple rounds ----
+\begin{minipage}[t]{0.305\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+    \def\pw{4.00}
+    \def\ph{3.00}
+    \draw[gray!65] (0,0) rectangle (\pw,\ph);
+    \foreach \val in {30,35,40,45} {
+        \pgfmathsetmacro{\xx}{(\val-30)/15*\pw}
+        \draw[gray!20] (\xx,0) -- (\xx,\ph);
+        \draw[gray!65] (\xx,0) -- ++(0,-0.06);
+        \node[anchor=north] at (\xx,-0.10) {\val};
+    }
+    \foreach \val in {0,20,40,60} {
+        \pgfmathsetmacro{\yy}{\val/70*\ph}
+        \draw[gray!20] (0,\yy) -- (\pw,\yy);
+        \draw[gray!65] (0,\yy) -- ++(-0.06,0);
+        \node[anchor=east] at (-0.10,\yy) {\val};
+    }
+    % P16: circles.
+    \foreach \x/\y in {
+      34.211/14.775,38.287/13.797,39.804/13.786,40.578/15.046,
+      41.054/18.620,41.375/15.394,34.000/25.022,38.143/22.565} {
+        \pgfmathsetmacro{\xx}{(\x-30)/15*\pw}
+        \pgfmathsetmacro{\yy}{\y/70*\ph}
+        \fill[blue!70!black] (\xx,\yy) circle (1.45pt);
+    }
+    % Z12: squares.
+    \foreach \x/\y in {
+      34.211/16.332,38.287/8.685,39.804/12.572,40.578/13.198,
+      41.054/11.737,41.375/14.507,41.607/15.344,34.000/24.731,
+      38.143/19.061,34.131/45.471} {
+        \pgfmathsetmacro{\xx}{(\x-30)/15*\pw}
+        \pgfmathsetmacro{\yy}{\y/70*\ph}
+        \fill[teal!70!black] (\xx,\yy) ++(-1.35pt,-1.35pt)
+            rectangle ++(2.70pt,2.70pt);
+    }
+    % Z16: triangles.
+    \foreach \x/\y in {
+      34.211/8.293,38.287/11.029,39.804/10.375,40.578/8.959,
+      41.054/14.394,41.375/14.425,41.607/15.416,34.000/21.025,
+      38.143/20.113,34.131/64.203} {
+        \pgfmathsetmacro{\xx}{(\x-30)/15*\pw}
+        \pgfmathsetmacro{\yy}{\y/70*\ph}
+        \node[violet!75!black,font=\tiny,inner sep=0pt]
+            at (\xx,\yy) {$\blacktriangle$};
+    }
+    % Advantage2 working graph: stars.
+    \foreach \x/\y in {
+  34.211/6.203,
+  34.000/20.524,
+  39.804/10.720,
+  38.143/15.542
+} {
+        \pgfmathsetmacro{\xx}{(\x-30)/15*\pw}
+        \pgfmathsetmacro{\yy}{\y/70*\ph}
+        \node[black,font=\footnotesize,inner sep=0pt]
+            at (\xx,\yy) {$\star$};
+    }
+    \node[font=\footnotesize\bfseries] at (2.00,3.52)
+        {(c) Multiple rounds: $R\geq2$};
+    \node[font=\footnotesize] at (2.00,-0.62)
+        {$\delta_{|E_L|}$ (\%)};
+    \node[rotate=90,font=\footnotesize] at (-0.70,1.50)
+        {$\delta_{N_{\mathrm{phys}}}$ (\%)};
+\end{tikzpicture}%
+}
+\end{minipage}
+
+\vspace{1pt}
+\begin{tikzpicture}[font=\scriptsize]
+    \fill[blue!70!black] (0,0) circle (1.45pt);
+    \node[anchor=west] at (0.12,0) {$P_{16}$};
+    \fill[teal!70!black] (1.05,0) ++(-1.35pt,-1.35pt)
+        rectangle ++(2.70pt,2.70pt);
+    \node[anchor=west] at (1.17,0) {$Z_{12}$};
+    \node[violet!75!black,font=\tiny,inner sep=0pt]
+        at (2.20,0) {$\blacktriangle$};
+    \node[anchor=west] at (2.32,0) {$Z_{16}$};
+    \node[black,font=\footnotesize,inner sep=0pt]
+        at (3.35,0) {$\star$};
+    \node[anchor=west] at (3.49,0) {Advantage2 working graph};
+\end{tikzpicture}
+\caption{Round-dependent $\theta$-encoding crossover with
+$\chi_{\mathrm{comp}}$ fixed.
+(a) Logical-variable and coupler differences
+$(\Delta_V/w,\Delta_E/w)$, computed as fully compact minus hybrid.
+(b,c) Percentage changes in logical couplers and physical-qubit
+usage for $R=1$ and $R\geq2$ on different magnified scales.
+Ideal-topology markers show medians over five seeded instances; stars show
+paired changes for the embeddings selected on the Advantage2
+working graph. Negative (positive) values favor the fully
+compact (hybrid) formulation.}
+\label{fig:crossover}
+\end{figure*}

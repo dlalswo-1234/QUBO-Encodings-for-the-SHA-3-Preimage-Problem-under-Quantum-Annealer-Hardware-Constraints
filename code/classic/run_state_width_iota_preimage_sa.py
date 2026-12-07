@@ -29,7 +29,7 @@ import run_state_width_iota_embedding as state_bench
 
 EXPERIMENT_ID = "R3_state_width_iota_preimage_sa"
 DEFAULT_INPUT_DIR = (
-    Path(__file__).resolve().parent / "outputs" / "R3_state_width_iota_full"
+    Path(__file__).resolve().parents[2] / "data" / "classic" / "raw" / "new_runs" / "R3_state_width_iota_full"
 )
 
 SA_FIELDS = [

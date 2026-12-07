@@ -2,6 +2,5 @@
 __MACOSX/
 __pycache__/
 *.py[cod]
-outputs/
-code/classic/outputs/
-code/qpu/outputs/
+/data/classic/raw/new_runs/
+/data/qpu/raw/new_runs/

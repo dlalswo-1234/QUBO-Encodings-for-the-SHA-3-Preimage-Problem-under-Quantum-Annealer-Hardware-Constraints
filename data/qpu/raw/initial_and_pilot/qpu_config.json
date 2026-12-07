@@ -1,0 +1,87 @@
+{
+  "and_penalty_weight": 6.0,
+  "annealing_time_range": [
+    0.5,
+    2000.0
+  ],
+  "annealing_times_us": [
+    5.0,
+    20.0,
+    100.0
+  ],
+  "answer_mode": "raw",
+  "auto_scale": true,
+  "chain_strength_multipliers": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "chi_penalty_weight": 1.0,
+  "chip_id": "Advantage2_system1",
+  "conditions": [
+    {
+      "key": "Q1",
+      "lane_width": 1,
+      "rounds": 1
+    },
+    {
+      "key": "Q2",
+      "lane_width": 1,
+      "rounds": 2
+    },
+    {
+      "key": "Q3",
+      "lane_width": 2,
+      "rounds": 1
+    },
+    {
+      "key": "Q4",
+      "lane_width": 2,
+      "rounds": 2
+    }
+  ],
+  "created_unix_time": 1787379282.951197,
+  "default_annealing_time": 20.0,
+  "embedding_seeds": 20,
+  "embedding_timeout": 60,
+  "experiment_id": "keccak_live_qpu_v1",
+  "formulations": {
+    "DB": "theta_conv_chi_conv",
+    "DP": "theta_conv_chi_comp",
+    "PB": "theta_comp_chi_conv",
+    "PP": "theta_comp_chi_comp"
+  },
+  "global_seed": 20260719,
+  "main_gauges": 4,
+  "main_target_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "normalize_coefficients": true,
+  "num_reads_range": [
+    1,
+    10000
+  ],
+  "pilot_gauges": 2,
+  "pilot_target_seed": 0,
+  "primary_unembedding": "majority_vote",
+  "reads_per_gauge": 250,
+  "round_schedule": "last",
+  "run_config_hash": "cc7bc83aa78104c3",
+  "sensitivity_unembedding": "minimize_energy",
+  "solver_id": "Advantage2_system1;graph_id=010c30e58c",
+  "topology": {
+    "shape": [
+      12,
+      4
+    ],
+    "type": "zephyr"
+  },
+  "working_edges": 41514,
+  "working_graph_hash": "ce6cb319386bb7959619f9ca0f0440cf0bc44b8b197b193b78c531be41cb9f6a",
+  "working_nodes": 4577,
+  "xor_penalty_weight": 1.0
+}

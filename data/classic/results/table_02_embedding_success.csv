@@ -1,0 +1,13 @@
+topology,formulation,embedded_instances,searched_instances,percent
+pegasus_m16,DB,69,210,32.86
+pegasus_m16,DP,81,240,33.75
+pegasus_m16,PB,60,210,28.57
+pegasus_m16,PP,75,250,30.0
+zephyr_m12,DB,73,205,35.61
+zephyr_m12,DP,94,225,41.78
+zephyr_m12,PB,66,205,32.2
+zephyr_m12,PP,81,230,35.22
+zephyr_m16,DB,90,250,36.0
+zephyr_m16,DP,103,290,35.52
+zephyr_m16,PB,76,255,29.8
+zephyr_m16,PP,86,295,29.15

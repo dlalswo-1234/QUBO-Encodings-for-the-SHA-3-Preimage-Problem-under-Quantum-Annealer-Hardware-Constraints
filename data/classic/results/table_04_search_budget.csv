@@ -1,0 +1,9 @@
+step,group,attempts_per_instance,matched_pairs,median_delta_physical_qubits_pct,median_delta_max_chain_pct
+chi,one,10,115,-17.8,-12.5
+chi,one,20,115,-17.7,-12.5
+chi,multi,10,180,-25.0,-17.2
+chi,multi,20,180,-25.0,-16.7
+theta,one,10,112,-14.8,0.0
+theta,one,20,112,-15.5,0.0
+theta,multi,10,177,14.4,20.0
+theta,multi,20,177,13.5,20.0

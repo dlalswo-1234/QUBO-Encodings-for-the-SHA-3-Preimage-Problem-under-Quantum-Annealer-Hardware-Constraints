@@ -1,0 +1,9 @@
+condition,w,rounds_per_block,message_bits,hash_bits,blocks,length_group,targets,common_successes,planned_searches_per_formulation,complete,hybrid_successful_instances,hybrid_successful_searches,hybrid_completed_searches,hybrid_error_searches,first_only_successful_instances,first_only_successful_searches,first_only_completed_searches,first_only_error_searches,delta_physical_qubits_pct_median,delta_physical_qubits_pct_q1,delta_physical_qubits_pct_q3,delta_chain_length_max_pct_median,delta_chain_length_max_pct_q1,delta_chain_length_max_pct_q3
+w1_R2_m4,1,2,4,4,1,short,5,5,50,True,5,50,50,0,5,50,50,0,-2.955665024630542,-5.445544554455446,-1.8181818181818181,-14.285714285714286,-14.285714285714286,0.0
+w1_R2_m13,1,2,13,4,1,long_single,5,5,50,True,5,50,50,0,5,50,50,0,-2.5974025974025974,-4.338842975206612,-2.272727272727273,-12.5,-12.5,0.0
+w1_R2_m21,1,2,21,4,2,two_blocks,5,5,50,True,5,50,50,0,5,50,50,0,2.7169811320754715,-0.2188183807439825,3.815113719735877,0.0,-10.0,11.11111111111111
+w1_R2_m38,1,2,38,4,3,three_blocks,5,5,50,True,5,40,50,0,5,36,50,0,-0.5156854318865493,-1.0808473843493298,0.6837606837606838,0.0,-9.090909090909092,0.0
+w2_R2_m8,2,2,8,8,1,short,5,5,50,True,5,50,50,0,5,50,50,0,-3.4557235421166306,-5.2854122621564485,-3.1016042780748663,0.0,0.0,10.0
+w2_R2_m30,2,2,30,8,1,long_single,5,5,50,True,5,50,50,0,5,50,50,0,-0.7456503728251864,-1.7167381974248928,-0.743801652892562,-16.666666666666668,-16.666666666666668,-8.333333333333334
+w2_R2_m42,2,2,42,8,2,two_blocks,5,5,50,True,5,24,50,0,5,15,50,0,2.275189599133261,2.1910828025477707,4.432961653521893,-10.526315789473685,-14.285714285714286,4.166666666666667
+w2_R2_m76,2,2,76,8,3,three_blocks,5,0,50,True,0,0,50,0,0,0,50,0,,,,,,

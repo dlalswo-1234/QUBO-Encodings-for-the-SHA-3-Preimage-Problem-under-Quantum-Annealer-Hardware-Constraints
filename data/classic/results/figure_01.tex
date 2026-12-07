@@ -1,0 +1,137 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >=stealth,
+    every node/.style={font=\footnotesize},
+    xor/.style={inner sep=0pt}
+]
+    % State-block dimensions
+    \def\sw{0.75}  % state width
+    \def\sh{1.00}  % total state height
+    \def\ch{0.38}  % capacity height
+
+    \pgfmathsetmacro{\ry}{(\sh+\ch)/2}
+    \pgfmathsetmacro{\cy}{\ch/2}
+    \pgfmathsetmacro{\my}{\sh/2}
+
+    % Compact x coordinates
+    \def\xzero{0}
+    \def\xone{1.35}
+    \def\xtwo{2.70}
+    \def\xlast{4.05}
+    \def\xell{5.40}
+    \def\xnext{6.75}
+
+    % State blocks: one b-bit block divided into r and c
+    \foreach \x in {
+        \xzero,\xone,\xtwo,\xlast,\xell,\xnext
+    } {
+        \draw (\x,0) rectangle ++(\sw,\sh);
+        \draw (\x,\ch) -- ++(\sw,0);
+
+        \node at (\x+\sw/2,\ry) {$r$};
+        \node at (\x+\sw/2,\cy) {$c$};
+    }
+
+    % State labels
+    \node[anchor=north] at (\xzero+\sw/2,-0.10)
+        {$S^{(0)}=0^b$};
+    \node[anchor=north] at (\xone+\sw/2,-0.10)
+        {$S^{(1)}$};
+    \node[anchor=north] at (\xtwo+\sw/2,-0.10)
+        {$S^{(2)}$};
+    \node[anchor=north] at (\xlast+\sw/2,-0.10)
+        {$S^{(\ell-1)}$};
+    \node[anchor=north] at (\xell+\sw/2,-0.10)
+        {$S^{(\ell)}$};
+    \node[anchor=north] at (\xnext+\sw/2,-0.10)
+        {$S^{(\ell+1)}$};
+
+    % Message inputs during absorption
+    \node[xor] (xor0) at
+        (\xzero+\sw/2,\sh+0.38) {$\oplus$};
+    \node at (\xzero+\sw/2,\sh+0.78) {$M_0$};
+    \draw[->] (xor0) -- (\xzero+\sw/2,\sh);
+
+    \node[xor] (xor1) at
+        (\xone+\sw/2,\sh+0.38) {$\oplus$};
+    \node at (\xone+\sw/2,\sh+0.78) {$M_1$};
+    \draw[->] (xor1) -- (\xone+\sw/2,\sh);
+
+    \node[xor] (xorlast) at
+        (\xlast+\sw/2,\sh+0.38) {$\oplus$};
+    \node at (\xlast+\sw/2,\sh+0.78) {$M_{\ell-1}$};
+    \draw[->] (xorlast) -- (\xlast+\sw/2,\sh);
+
+    % State transitions
+    \draw[->]
+        (\xzero+\sw,\my)
+        --
+        node[above] {$f$}
+        (\xone,\my);
+
+    \draw[->]
+        (\xone+\sw,\my)
+        --
+        node[above] {$f$}
+        (\xtwo,\my);
+
+    \draw[densely dotted,->]
+        (\xtwo+\sw,\my)
+        --
+        node[above] {$\cdots$}
+        (\xlast,\my);
+
+    \draw[->]
+        (\xlast+\sw,\my)
+        --
+        node[above] {$f$}
+        (\xell,\my);
+
+    % Permutation between successive squeeze blocks
+    \draw[->]
+        (\xell+\sw,\my)
+        --
+        node[above] {$f$}
+        (\xnext,\my);
+
+    % Outputs are extracted from the rate portion
+    \draw[->]
+        (\xell+\sw/2,\sh)
+        --
+        ++(0,0.45)
+        node[above] {$Z_0$};
+
+    \draw[->]
+        (\xnext+\sw/2,\sh)
+        --
+        ++(0,0.45)
+        node[above] {$Z_1$};
+
+    % Phase braces
+    \draw[
+        decorate,
+        decoration={brace,amplitude=4pt,mirror}
+    ]
+        (0,-0.72)
+        --
+        (5.78,-0.72)
+        node[midway,below=5pt] {Absorption};
+
+    \draw[
+        decorate,
+        decoration={brace,amplitude=4pt,mirror}
+    ]
+        (5.78,-0.72)
+        --
+        (7.50,-0.72)
+        node[midway,below=5pt] {Squeezing};
+
+\end{tikzpicture}
+
+\caption{Sponge absorption and squeezing. Each padded $r$-bit block
+$M_i$ is XORed into the rate portion before applying $f$. Output blocks
+$Z_i$ are extracted from the rate portion, with $f$ reapplied when
+additional output is required.}
+\label{fig:sponge}
+\end{figure}

@@ -1,63 +1,63 @@
 # QUBO Encodings for the SHA-3 Preimage Problem under Quantum Annealer Hardware Constraints
 
-This repository is the artifact for the anonymous manuscript of the same title. It contains the experimental code and the curated data used for its logical-resource, minor-embedding, round-aware, and QPU chain-integrity results. The supplied results study QUBO encodings and hardware resource requirements; they are not a cryptanalytic security assessment of SHA-3.
-
-## Quick verification
-
-From the repository root, run:
-
-```sh
-python code/analyze_date27_results.py --check-paper
-```
-
-The command uses only the Python standard library. It recomputes the reported tables, the Figure 2 point set, the analytical count check, the nine round-aware probe outcomes, and the QPU chain-break values from the curated data. It exits with an error if a checked value differs. This check reads the included results; it does not repeat the embedding searches or submit QPU jobs.
+Experimental code and recorded data for the manuscript of the same title. The artifact covers logical QUBO resources, minor embedding, round-aware encoding, QPU ground-state rates and chain integrity, and supplementary message-length experiments.
 
 ## Repository layout
 
-| Path | Contents and paper connection |
+```text
+code/
+  classic/       QUBO construction and classical embedding experiments
+  qpu/           QPU experiment drivers and offline sample analysis
+data/
+  classic/
+    results/     Table CSVs, figure data, and TikZ sources
+    raw/         Recorded configurations, searches, and saved embeddings
+  qpu/
+    results/     QPU table CSVs and ground-state summaries
+    raw/         Main submissions, pilot submissions, and decoded samples
+```
+
+Start with the [table and figure data guide](data/README.md). The manuscript has eight main tables and two supplemental tables; the data filenames retain their original table identifiers.
+
+## Code entry points
+
+| Purpose | Script |
 |---|---|
-| [`code/analyze_date27_results.py`](code/analyze_date27_results.py) | Recomputes the reported values from `data/`. |
-| [`code/classic/`](code/classic/) | Logical QUBO construction, ideal-topology embedding, and round-aware experiments. See its [instructions](code/classic/README.md). |
-| [`code/qpu/`](code/qpu/) | Advantage2 working-graph embedding and the final fixed-parameter QPU experiment. See its [instructions](code/qpu/README.md). |
-| [`data/classic/`](data/classic/) | Logical, ideal Pegasus `P16` and Zephyr `Z12`/`Z16` embedding, and nine round-aware frontier probe results. |
-| [`data/qpu/DATE27_keccak_QPU_fixed_DP_PP/`](data/qpu/DATE27_keccak_QPU_fixed_DP_PP/) | Fixed-target manifest, embeddings, per-submission results, summaries, and 1,576 compressed raw-sample files. |
-| [`data/paper_evaluation_manifest.json`](data/paper_evaluation_manifest.json) | Effective evaluation subset and protocol. See also the [data guide](data/README.md). |
+| Four uniform formulations | [run_keccak_experiment.py](code/classic/run_keccak_experiment.py) |
+| First-only frontier probes | [run_ra_frontier.py](code/classic/run_ra_frontier.py) |
+| Middle-only and last-only placement | [run_middle_only_frontier.py](code/classic/run_middle_only_frontier.py), [run_last_only_frontier.py](code/classic/run_last_only_frontier.py) |
+| Message length and multiple absorption blocks | [run_multiblock_message_embedding.py](code/classic/run_multiblock_message_embedding.py) |
+| Fixed-parameter QPU experiment | [run_keccak_qpu_fixed_dp_pp.py](code/qpu/run_keccak_qpu_fixed_dp_pp.py) |
+| Offline ground-state recount | [recount_ground_states.py](code/qpu/recount_ground_states.py) |
 
-The dataset is limited to the results used in the manuscript. Simulated-annealing outputs, preliminary QPU parameter pilots, and earlier target-extension runs are not part of the reported evaluation.
+The source and recorded data use internal labels: `DB` denotes conventional theta/conventional chi, `DP` denotes hybrid (conventional theta/compact chi), `PB` denotes compact theta/conventional chi, and `PP` denotes fully compact. `RA` denotes first-only: compact theta in the first instantiated round of the entire sponge, conventional theta thereafter, and compact chi throughout.
 
-## Formulations and instance sizes
+`code/protocol_ids.json` preserves identifiers used to generate the experimental seeds. Other Python files support the entry points above.
 
-The source files and CSV data retain short internal labels:
+## Check the recorded baseline results
 
-| Label | Theta encoding | Chi encoding |
-|---|---|---|
-| `DB` | conventional | conventional |
-| `DP` | conventional | compact |
-| `PB` | compact | conventional |
-| `PP` | compact | compact |
-| `RA` | compact in the first instantiated round, conventional thereafter | compact throughout |
+From the repository root:
 
-For lane width `w`, the experimental instance uses state width `25w`, rate `17w`, capacity `8w`, message length `4w`, and target-hash length `4w`. The setting `w=64`, `R=24` is the full-round SHA3-256 preimage instance with a 256-bit message and target hash. Smaller lane widths and reduced round counts are scaling models; reduced-round instances use the final `R` Keccak rounds and their round constants.
+```sh
+python3 code/analyze_results.py --check-paper
+```
 
-## Where the reported results come from
+This standard-library command checks the baseline logical-resource, embedding, initial frontier, and QPU chain-break calculations against their recorded reference values. The complete current table set, including later experiments and ground-state results, is listed in the data guide.
 
-| Manuscript result | Included data |
-|---|---|
-| Full-round logical resources (Table I) | `data/classic/Z16_P16/date27_keccak_logical.csv` |
-| Encoding effects, embedding frontiers, and Figure 2 ideal-topology points (Tables II-III, Figure 2) | `data/classic/Z16_P16/`, `data/classic/Z12/`, `data/classic/Z12_w1_w2/` |
-| Round-aware frontier probes (Section V) | `data/classic/RA_frontier/` |
-| QPU chain-break fractions (Table IV) | `data/qpu/DATE27_keccak_QPU_fixed_DP_PP/paper_summary.csv`; per-submission data and raw samples are in the same directory |
+## Dependencies and execution
 
-The ideal-topology protocol uses five target hashes per condition, ten `minorminer` attempts per target, and a 60-second timeout per attempt. A successful embedding is selected by the fewest physical qubits. The reported topologies are ideal Pegasus `P16` and Zephyr `Z12`/`Z16`. The nine `RA` probes apply the same search budget at one round beyond the observed uniform-formulation frontiers.
+Install the experiment dependencies in your Python environment:
 
-The QPU comparison fixes compact Chi and compares `DP` with `PP` on `Advantage2_system1` for `(w,R) = (1,1), (1,2), (1,4), (2,1), (2,2), (2,3)`. The experiment selects one embedding per condition and formulation from 20 attempts and holds it fixed across target hashes. Each submission uses a 100-microsecond anneal, uniform torque compensation with prefactor 1.0, and 250 reads for each of four spin-reversal transforms. Broken chains are decoded by majority vote. The dataset contains 14, 9, and 12 distinct target hashes for the three `w=1` conditions and 54 for each `w=2` condition, producing 1,576 submissions and raw-sample files.
+```sh
+python3 -m pip install -r code/classic/requirements_state_width_iota.txt
+```
 
-## Re-running experiments
+Both code directories supply the same dependency list. Each experiment entry point provides `--help`. New experiment outputs default to ignored directories under `data/classic/raw/new_runs/` or `data/qpu/raw/new_runs/`.
 
-The [classic guide](code/classic/README.md) gives the logical-build and ideal-embedding commands. The [QPU guide](code/qpu/README.md) identifies `run_date27_keccak_qpu_fixed_dp_pp.py` as the final experiment entry point and gives its self-test, embedding, preflight, and run stages. Experiment drivers require the Ocean packages listed in their `requirements_state_width_iota.txt` files. QPU submission additionally requires access to a compatible D-Wave solver and a separately configured credential; it consumes QPU time. No credential is included here.
+To recount the saved decoded QPU samples offline:
 
-`minorminer` is heuristic, and the available QPU working graph may differ from the one used for the reported run. The included data and quick verification command reproduce the paper's calculations from the recorded evaluation; a fresh hardware run may produce different embeddings or samples.
+```sh
+python3 code/qpu/recount_ground_states.py --output data/qpu/raw/new_runs/recount
+```
 
-## Portable path metadata
-
-All paths stored in the curated CSV and JSON files are relative to this repository root. In `qpu_runs.csv`, `raw_samples_path` points to an included compressed sample. In the classic configuration JSON files, `logical_csv` points to the included logical CSV, while `out_dir` records a relative destination for generated outputs that are not bundled. These path fields were normalized for portability and anonymous release after the experiments; the recorded run hashes and numerical results were retained.
+This recount requires the experiment dependencies but does not submit QPU jobs. Live QPU execution requires separately configured D-Wave access. Fresh embedding searches or hardware submissions can produce different outcomes from the recorded runs.

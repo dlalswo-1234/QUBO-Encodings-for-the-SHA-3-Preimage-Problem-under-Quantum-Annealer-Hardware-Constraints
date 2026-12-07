@@ -2720,9 +2720,6 @@ def plot_outputs(
     embedding_rows: list[EmbeddingMetricRow],
     solver_rows: list[SolverMetricRow],
 ) -> list[Path]:
-    mpl_cache = Path(os.environ.get("MPLCONFIGDIR", "/private/tmp/codex_matplotlib_cache"))
-    mpl_cache.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault("MPLCONFIGDIR", str(mpl_cache))
     try:
         import matplotlib.pyplot as plt
     except Exception as exc:
@@ -3013,7 +3010,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--skip-embedded-sa", action="store_true")
     parser.add_argument("--skip-logical-sa", action="store_true")
-    parser.add_argument("--out-dir", default=str(SCRIPT_DIR))
+    parser.add_argument("--out-dir", default=str(SCRIPT_DIR.parents[1] / "data" / "qpu" / "raw" / "new_runs" / "hardware_aware_keccak_benchmark"))
     parser.add_argument("--out-prefix", default=None)
     parser.set_defaults(prune_final_nonhash=True)
     return parser.parse_args()

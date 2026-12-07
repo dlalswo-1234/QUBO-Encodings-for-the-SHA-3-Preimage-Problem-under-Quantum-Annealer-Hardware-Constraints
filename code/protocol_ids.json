@@ -1,0 +1,9 @@
+{
+  "uniform": "keccak_layer_formulation_v1",
+  "first_only": "keccak_layer_formulation_v2_round_aware",
+  "middle_only": "keccak_middle_lower_center_v1",
+  "last_only": "keccak_compact_last_only_v1",
+  "z12": "keccak_ideal_Z12_followup_v1",
+  "qpu": "keccak_live_qpu_v1",
+  "qpu_fixed": "keccak_qpu_fixed_dp_pp_v1"
+}
